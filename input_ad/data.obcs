@@ -1,0 +1,40 @@
+# Open boundaries for canyon_mx (REALISTIC ENLARGED, GLORYS-prescribed + sponge).
+# Coast on EAST -> East closed; West/North/South open and PRESCRIBED from GLORYS.
+ &OBCS_PARM01
+ OB_Iwest  = 288*1,
+ OB_Jsouth = 252*1,
+ OB_Jnorth = 140*-1, 112*0,
+ OB_Ieast  = 107*-1, 181*0,
+ useOBCSprescribe=.TRUE.,
+ OBWtFile='OBWt.bin', OBWsFile='OBWs.bin', OBWuFile='OBWu.bin', OBWvFile='OBWv.bin',
+ OBNtFile='OBNt.bin', OBNsFile='OBNs.bin', OBNuFile='OBNu.bin', OBNvFile='OBNv.bin',
+ OBStFile='OBSt.bin', OBSsFile='OBSs.bin', OBSuFile='OBSu.bin', OBSvFile='OBSv.bin',
+ OBEtFile='OBEt.bin', OBEsFile='OBEs.bin', OBEuFile='OBEu.bin', OBEvFile='OBEv.bin',
+ OBNptrFile(1)='OBNptr.bin', OBSptrFile(1)='OBSptr.bin',
+ OBWptrFile(1)='OBWptr.bin', OBEptrFile(1)='OBEptr.bin',
+ useOBCSsponge=.TRUE.,
+ useLinearSponge=.FALSE.,
+ OBCSsponge_Theta=.TRUE.,
+ OBCSsponge_Salt=.TRUE.,
+ useOBCSbalance=.TRUE.,
+ OBCS_balanceFacW=1.,
+ OBCS_balanceFacN=1.,
+ OBCS_balanceFacS=1.,
+ OBCS_balanceFacE=1.,
+ OBCS_monitorFreq=1800.,
+ &
+
+ &OBCS_PARM02
+ &
+
+# sponge: relax U/V (and T/S via flags) toward GLORYS over a ~6-cell (~8 km) margin.
+# THIN config (08_compare_obc.py study): 6 cells beats 15 on the stretched grid -- 15 cells
+# fall in the large stretched cells (~22 km band) and impose coarse GLORYS far inside; 6 cells
+# (~8 km) + softer bound relax keep the interior clean without the prescribe-only reflections.
+ &OBCS_PARM03
+ spongeThickness=6,
+ Urelaxobcsinner=1800.E0,
+ Urelaxobcsbound=600.E0,
+ Vrelaxobcsinner=1800.E0,
+ Vrelaxobcsbound=600.E0,
+ &

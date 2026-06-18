@@ -1,0 +1,6 @@
+# KPP vertical-mixing parameters for canyon_mx (defaults are well-tested).
+ &KPP_PARM01
+ KPPmixingMaps=.FALSE.,
+ KPPwriteState=.TRUE.,
+ KPP_ghatUseTotalDiffus=.TRUE.,
+ &

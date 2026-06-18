@@ -1,0 +1,41 @@
+====================================================================
+canyon_mx — canyon-upwelling regime numbers (from model inputs)
+====================================================================
+grid: 252x192x43;  f0 = 7.6813e-05 s-1  (lat ~ 31.78 N)
+stratification column: lon -117.113, lat 31.780 (offshore, west)
+  N (mean upper 250 m)   = 9.09e-03 s-1
+  N (max)                = 1.66e-02 s-1
+  Rd1 (WKB mode-1)       = 24.0 km
+
+canyon geometry (bathy.bin, lon[-117.1,-116.8] lat[31.66,31.9]):
+  head depth (min)       = 20 m
+  mouth/floor depth (max)= 1338 m
+  cross-canyon width  W  = 12.3 km   (median of N-S sections, dy~558 m)
+  rim depth (target)     = 175 m   [the 150-200 m isobath of interest]
+  length  L (const)      = 18.0 km
+  curvature R (const)    = 5.0 km
+
+incoming alongshore current at rim depth (z=177 m):
+  IC snapshot (interior, offshore) = 0.029 m/s   (single time -> weak, low estimate)
+  OBC West over 16-day window  : mean 0.073  p90 0.139  max 0.168 m/s
+  -> U_in (headline = OBC mean)    = 0.073 m/s
+
+non-dimensional regime numbers
+--------------------------------------------------------------------
+  Rd/W   =  1.95   Klinck/Hyun: NARROW (W<2Rd) -> STRONG cross-shelf exchange
+  Bu     =  1.69   = N*H_rim/(f*W)   (high -> rim eddy likely; Spurgin&Allen 2014)
+  Ro_W   =  0.08   = U/(f*W)   (at U_in)
+  Ro_R   = 0.08 -> 0.19 -> 0.44   = U/(f*R)  [IC -> OBC mean -> OBC peak]
+           Allen&Hickey 2010: upwelling-active when Ro_R >~ 0.2 -> CROSSED during events
+  F(Ro)  =  0.18   = Ro_R/(0.9+Ro_R)   (Allen&Hickey 2010 upwelling-flux function, at U_in)
+--------------------------------------------------------------------
+interpretation:
+  - Rd/W = 2.0 confirms the project's 'dynamically narrow' Klinck regime,
+    i.e. the canyon drives strong cross-shelf exchange (not mere flow steering).
+  - Bu = 1.69: a rim-depth eddy is expected (Spurgin & Allen 2014).
+  - Ro_R band 0.08-0.44: the rim-depth forcing is SURFACE-INTENSIFIED and
+    weak at depth; upwelling is event-driven, only reaching the active regime (Ro_R>0.2)
+    at OBC peaks. Real ERA5 wind forcing is needed to robustly drive the canyon upwelling.
+
+CAVEAT: R (curvature) and L are top-of-file constants — refine from the bathy and re-run;
+Ro_R and F(Ro) scale as 1/R, so they are the geometry-sensitive numbers.

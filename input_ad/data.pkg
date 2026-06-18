@@ -1,0 +1,6 @@
+# canyon_mx ADJOINT Stage C-2 — packages runtime switches
+ &PACKAGES
+ usePTRACERS=.TRUE.,
+ useOBCS=.TRUE.,
+ useGrdchk=.FALSE.,
+ &

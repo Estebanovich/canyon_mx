@@ -1,0 +1,29 @@
+# Python environment for the canyon-mx project.
+#
+# NOTE (ometeotl platform): instead of creating a fresh `canyon-mx` env, we REUSE the
+# existing `copernicus` conda env (it already provides the CMEMS `copernicusmarine`
+# client used for IC/OBC nesting) and extend it with the missing analysis packages:
+#
+#     conda activate copernicus
+#     python -m pip install scipy gsw xmitgcm xgcm
+#
+# This file documents the intended dependency set for reproducibility. To recreate from
+# scratch on another machine:  conda env create -f environment.yml
+name: canyon-mx
+channels: [conda-forge]
+dependencies:
+  - python=3.11
+  - numpy
+  - scipy
+  - xarray
+  - dask
+  - netcdf4
+  - matplotlib
+  - xmitgcm        # read MITgcm mds/.data output
+  - xgcm           # staggered-grid operators
+  - gsw            # equation of state / Rossby radius (Phase 1)
+  - copernicusmarine  # CMEMS GLORYS download for IC + OBC nesting
+  - pip
+# Active env on ometeotl: `copernicus` (numpy 2.4.3, xarray 2026.2.0, dask 2026.3.0,
+# netCDF4 1.7.4, matplotlib 3.10.8, copernicusmarine 2.3.0) + pip: scipy 1.17.1,
+# gsw 3.6.21, xmitgcm 0.5.2, xgcm 0.9.0.

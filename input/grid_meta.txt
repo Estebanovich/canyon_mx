@@ -1,0 +1,6 @@
+# canyon_mx enlarged stretched grid (02b_stretch_grid.py)
+LON_W LON_E LAT_S LAT_N = -117.7 -116.58 30.0 32.27
+NX NY = 252 288
+KMLON KMLAT (km/deg) = 95.28451 110.54000
+xgOrigin ygOrigin = 0 0  (metres; SW corner at LON_W,LAT_S)
+fine_window lon[-117.2,-116.58] lat[31.64,31.92] dx=0.3km

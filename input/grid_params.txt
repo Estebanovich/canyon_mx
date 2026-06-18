@@ -1,0 +1,8 @@
+# canyon_mx model grid (spherical-polar) for data/PARM04
+Nx 240
+Ny 160
+delX_deg 0.003170
+delY_deg 0.002714
+xgOrigin -117.340879
+ygOrigin 31.566000
+# dx~dy~300 m at lat 31.783; deltaT 30 s; Nr 43 (delZ_proposed.txt)

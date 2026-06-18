@@ -1,0 +1,15 @@
+# Diagnostics for canyon_mx forward.
+ &DIAGNOSTICS_LIST
+  fields(1,1)  = 'THETA   ','SALT    ',
+  fileName(1)  = 'diag_state',
+  frequency(1) = -10800.,
+  fields(1,2)  = 'UVEL    ','VVEL    ','WVEL    ',
+  fileName(2)  = 'diag_vel',
+  frequency(2) = -10800.,
+  fields(1,3)  = 'TRAC01  ',
+  fileName(3)  = 'diag_trac',
+  frequency(3) = -10800.,
+ &
+
+ &DIAG_STATIS_PARMS
+ &

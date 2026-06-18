@@ -1,0 +1,14 @@
+# canyon_mx ADJOINT Stage C-3 cost: geomorphometric omega (cost_omega.F), windowed.
+# omega accumulated only in the last `lastinterval` s of the run (event window).
+# cost_mask_file = per-cell curtain weight (tools/21). mult_tracer=0 (old cost off).
+# C-3 PRODUCTION: run day 11 (ts 31680) -> day 15.5 (ts 44640); accumulate omega
+# over the event window days 12.5-15.5 (lastinterval=259200 s = last 3 d) and
+# normalize to a TIME-MEAN via mult_omega = deltaT/lastinterval = 30/259200.
+ &COST_NML
+ mult_omega  = 1.157407E-4,
+ mult_tracer = 0.,
+ mult_test   = 0.,
+ mult_atl    = 0.,
+ lastinterval = 259200.,
+ cost_mask_file = 'curtain_w.bin',
+ &
