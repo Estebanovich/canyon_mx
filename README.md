@@ -341,7 +341,7 @@ Forward:   the_main_loop( x  ) → fc    (cost function value)
 Adjoint:   the_main_loop_b( x, fc_b=1 ) → x_b   (dfc/dx)
 ```
 
-### 9.1 Install Tapenade on ometeotl
+### 9.1 Install Tapenade 
 
 Tapenade requires **Java ≥ 11** and is compiled from source with Gradle:
 
